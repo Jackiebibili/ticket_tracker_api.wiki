@@ -47,8 +47,19 @@ cookie example:
 reese84=3:KBtEtAHN9PellENl5jArvQ==:AngWkj8H5gBg2Dj396r7ezmtowgHhqht3Sf7hibyaM+s/BefvijeD0UghpSCC1ZZvzSWPPDoIjQ3/1XW0r6asKld0qrjuzXw7FoF0ywzZBDRvOPP2zCV1+261P+rBQ3244Si5HaywIB5AqujNUZEvyxgIhcSYU1btZy5QQA07q073rroljzbh0uhH1wPS1kjmBBcY/GrXXQYO7/KOQL663QpYluvQvwUIVvC3zL0PXgLKXjWkjuACTd52AVOuiAn0+RUtU6gipUcioN5d42ivhPnXE3drJlhu0jBIV1sFpU7VbBLYYcRuoXImeLuInu1GVaHTQum2+X+3kajnCm/kMY0xyJeidH8yC/fN28qq3OQIrVDC7BfEy0jLaWbn3Gl1G6PQyaVMAFLNX1OoxTYlYthurgncJjCPNIMITJItps=:PYtW0uxIiL357Xh4f2niSqQamXuqmNjSo/1m1oCbK5U=; Path=/; Domain=ticketmaster.com;
 
 
+### 2. ku1-vid
+a random uuid v4 string
 
+cookie example:
 ku1-vid=e9d895ff-dab4-62df-c8c0-2c8c14d58d98; Path=/; Domain=ticketmaster.com; Secure;
+
+### 3. BID
+simply visit the event page (GET request) and the response will have a set-cookie field (with BID=xxx)
+
+cookie example:
+BID=n-SM3puS3mrVmQJYBP33W29vGmdGUJ66unwM39IH-c74yY3-UnvJCuJqmfcQ_haX-voHYb05AuB756jf
+
+
 
 ku1-sid=kqVJmAwGkp8fluBq1AJEN; Path=/; Domain=ticketmaster.com; Secure;
 
@@ -58,4 +69,3 @@ TMUO=west_wyRc0RbIGyLcTU8NmM6GveRII29qNypd/F4AEeyAI+g=; Path=/; Domain=ticketmas
 
 SID=Ik5n2mn_M_pXNi2-V6QcF8It_fz5RVPAMPKWmjOzLw7NLU69tKafeGUZp7cDvf1Lu-244F917nOsfam6; Path=/; Domain=ticketmaster.com; Secure; HttpOnly;
 
-{"token":"3:GuTnvXICbg48e0SBIoae+Q==:4Otg95yj03C3BwsDI/CQuiTTbb/LyQTPr+PzcuxGssAU0CfMCIzCKnEPD7rSqbkoGFnuMVqx8v0fbg1QzQVgP6jj+m6q3Z6xLYV16b870zfuAE/ZAyEafBKr6c0ROWxtuXz3H9IOSPAqVVV+irhYzvDQFMSYDrJbXFic+xYSbpIOAMT3J4EonmdI0s/lBONa6beBW1F/XoYuFbksaP4WCA7pLzVzRvZrQ7fTuQY6D0XQoknBqkAHzEVUS1EU64c7CpRSWWDNi6KxVyV8gqgkOlArDPE5Xyul9ZY1rfk+G8Kc0qFz4cm0xbKWZ1nZcuSymgEOLTKmlGY6U+lVKGwR+eMn3BmCPT8I7teuBp6X+TCFGbuDJlP+SPW3eRwQVlErkJ4XdF9TiNWEXbNsJZQ271/8V1Wyi71DRrhvcFVi8IqigJBzG0/063ABT7R10maoVOwFlKT5SR8SdNctRplQj8guhOTHA93gOCmYkhDq4IA=:1Os7dr90DCMfl7SkmW8ceDvP196O3RE0jOZESnc9Ajg=","renewInSec":867,"cookieDomain":".ticketmaster.com"}
