@@ -48,36 +48,53 @@ reese84=3:KBtEtAHN9PellENl5jArvQ==:AngWkj8H5gBg2Dj396r7ezmtowgHhqht3Sf7hibyaM+s/
 
 
 ### 2. ku1-vid
-a random uuid v4 string
+visitor identifier for the communication with Klarna; a random uuid v4 string
+
+### 3. ku1-sid
+session id for the communication with Klarna.
+
+generated on FE based on code
+```js
+function(t) {
+            var e, n = self.crypto || self.msCrypto, r = "_-" + String.fromCharCode(e = 48, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 8, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 7, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1, e += 1);
+            t.exports = function(t) {
+                t = t || 21;
+                for (var e = "", o = n.getRandomValues(new Uint8Array(t)); t--; )
+                    // r is essentially "_-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+                    e += r[63 & o[t]];
+                return e
+                // e's length is 21
+            }
+        }
+```
+ku1-sid=kqVJmAwGkp8fluBq1AJEN; Path=/; Domain=ticketmaster.com; Secure;
 
 cookie example:
 ku1-vid=e9d895ff-dab4-62df-c8c0-2c8c14d58d98; Path=/; Domain=ticketmaster.com; Secure;
 
-### 3. BID
+### 4. BID
 simply visit the event page (GET request) and the response will have a set-cookie field (with BID=xxx)
 
 cookie example:
 BID=n-SM3puS3mrVmQJYBP33W29vGmdGUJ66unwM39IH-c74yY3-UnvJCuJqmfcQ_haX-voHYb05AuB756jf
 
 
-### 4. ku1-sid
+### 5. SID
+simply visit the event page (GET request) and the response will have a set-cookie field (with SID=xxx)
 
-ku1-sid=kqVJmAwGkp8fluBq1AJEN; Path=/; Domain=ticketmaster.com; Secure;
+cookie example:
+SID=Ik5n2mn_M_pXNi2-V6QcF8It_fz5RVPAMPKWmjOzLw7NLU69tKafeGUZp7cDvf1Lu-244F917nOsfam6; Path=/; Domain=ticketmaster.com; Secure; HttpOnly;
 
 
-### 5. eps_sid
+### 6. eps_sid
 simply visit https://epsf.ticketmaster.com/eps-mgr?id=edp and the response will have a set-cookie field (with eps_sid=xxx)
 
 cookie example:
 eps_sid=2d32c90ffdd0433887c3f2d6e9277337; Path=/; Domain=ticketmaster.com; HttpOnly;
 
-### 6. TMUO
+### 7. TMUO
 simply visit https://identity.ticketmaster.com/tmauthadaptor.js and the response will have a set-cookie field (with TMUO=xxx)
 
 cookie example:
 TMUO=west_wyRc0RbIGyLcTU8NmM6GveRII29qNypd/F4AEeyAI+g=; Path=/; Domain=ticketmaster.com; Secure; HttpOnly;
-
-### 7. SID
-
-SID=Ik5n2mn_M_pXNi2-V6QcF8It_fz5RVPAMPKWmjOzLw7NLU69tKafeGUZp7cDvf1Lu-244F917nOsfam6; Path=/; Domain=ticketmaster.com; Secure; HttpOnly;
 
