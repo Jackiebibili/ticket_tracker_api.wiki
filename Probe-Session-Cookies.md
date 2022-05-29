@@ -60,12 +60,24 @@ cookie example:
 BID=n-SM3puS3mrVmQJYBP33W29vGmdGUJ66unwM39IH-c74yY3-UnvJCuJqmfcQ_haX-voHYb05AuB756jf
 
 
+### 4. ku1-sid
 
 ku1-sid=kqVJmAwGkp8fluBq1AJEN; Path=/; Domain=ticketmaster.com; Secure;
 
+
+### 5. eps_sid
+simply visit https://epsf.ticketmaster.com/eps-mgr?id=edp and the response will have a set-cookie field (with eps_sid=xxx)
+
+cookie example:
 eps_sid=2d32c90ffdd0433887c3f2d6e9277337; Path=/; Domain=ticketmaster.com; HttpOnly;
 
+### 6. TMUO
+simply visit https://identity.ticketmaster.com/tmauthadaptor.js and the response will have a set-cookie field (with TMUO=xxx)
+
+cookie example:
 TMUO=west_wyRc0RbIGyLcTU8NmM6GveRII29qNypd/F4AEeyAI+g=; Path=/; Domain=ticketmaster.com; Secure; HttpOnly;
+
+### 7. SID
 
 SID=Ik5n2mn_M_pXNi2-V6QcF8It_fz5RVPAMPKWmjOzLw7NLU69tKafeGUZp7cDvf1Lu-244F917nOsfam6; Path=/; Domain=ticketmaster.com; Secure; HttpOnly;
 
