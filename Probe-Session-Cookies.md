@@ -46,6 +46,8 @@ return example:
 cookie example:
 reese84=3:KBtEtAHN9PellENl5jArvQ==:AngWkj8H5gBg2Dj396r7ezmtowgHhqht3Sf7hibyaM+s/BefvijeD0UghpSCC1ZZvzSWPPDoIjQ3/1XW0r6asKld0qrjuzXw7FoF0ywzZBDRvOPP2zCV1+261P+rBQ3244Si5HaywIB5AqujNUZEvyxgIhcSYU1btZy5QQA07q073rroljzbh0uhH1wPS1kjmBBcY/GrXXQYO7/KOQL663QpYluvQvwUIVvC3zL0PXgLKXjWkjuACTd52AVOuiAn0+RUtU6gipUcioN5d42ivhPnXE3drJlhu0jBIV1sFpU7VbBLYYcRuoXImeLuInu1GVaHTQum2+X+3kajnCm/kMY0xyJeidH8yC/fN28qq3OQIrVDC7BfEy0jLaWbn3Gl1G6PQyaVMAFLNX1OoxTYlYthurgncJjCPNIMITJItps=:PYtW0uxIiL357Xh4f2niSqQamXuqmNjSo/1m1oCbK5U=; Path=/; Domain=ticketmaster.com;
 
+InterrogateFactory
+window["reese84interrogator"](hash fn, {marks: {total: time in ms}, measures: {}}): {interrogate: (resolve, reject) => void}
 
 ### 2. ku1-vid
 visitor identifier for the communication with Klarna; a random uuid v4 string
