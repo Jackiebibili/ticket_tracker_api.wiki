@@ -1,0 +1,37 @@
+## Assumption
+We assume the following to be true in this POC:
+* Ticket scraping requests are handled individually, that is, each ticket scraping request keeps its own data to monitor the price;
+* Same configuration of the ticket scraping requests should be grouped and handled as a single request to save computing.
+
+## Problem Analysis
+* Due to high volume of data accumulated in the ticket scraping process, the database is often overwhelmed with non-essential data and needs to be cleaned and backed up in traditional file storage such as AWS S3.
+* The database should only store data that is essential to fulfill the purpose of finding the best seats under some constraints.
+
+## Design Involving S3 Bucket
+* Periodically, the system should store the scraping results in comma separated file and save in AWS S3. Meanwhile, the dataset file should link to a ticket scraping configuration.
+* The datasets stored in the AWS S3 should be able to retrieve by some identifier stored in the database.
+
+## Design Involving NoSQL Database
+### `ticket_scraping` collection
+> | scraping_id | best_available_seats | best_history_seats | last_modified ...\
+
+### `best_available_seats` collection
+> | picks | ...
+
+`picks`
+* is an array sorted in descending order based on the `rank` value;
+* should not exceed maximum fetch size (i.e. 100);
+* should always reflect the latest scraping result.
+
+### `best_history_seats` collection
+The collection contains seats that were available in the past. There is no guarantee that the seats are available in the present.
+
+> | picks | ...
+
+`picks`
+* is a dictionary with key = (sec, row, seat) and value = pick;
+* should store the tickets that are overwritten when new scraping result is added to `best_available_seats` collection;
+* stores history best seats that can be better/worse than the seats in `best_available_seats` collection;
+* should store better seats in the event of increasing ticket price;
+* should store worse seats in the event of decreasing ticket price;
+* stores history best seats whose availability is **uncertain** and we should verify the availability before informing the client to make a purchase.
