@@ -12,11 +12,11 @@ We assume the following to be true in this POC:
 * The datasets stored in the AWS S3 should be able to retrieve by some identifier stored in the database.
 
 ## Design Involving NoSQL Database
-### `ticket_scraping` collection
-> | scraping_id | best_available_seats | best_history_seats | last_modified ...
+### `events` (scraping requests) collection
+> | _id | name | price_range | ticket_num | tm_event_id | last_modified | markPaused ...
 
 ### `best_available_seats` collection
-> | picks | ...
+> | scraping_id | sec | row | seat | pick | ...
 
 `picks`
 * is an array already sorted in descending order based on the `rank` value in (0, 1);
@@ -26,10 +26,9 @@ We assume the following to be true in this POC:
 ### `best_history_seats` collection
 The collection contains seats that were available in the past. There is no guarantee that the seats are available in the present.
 
-> | picks | ...
+> | scraping_id | rank | sec | row | seat | pick | ...
 
-`picks`
-* is an array sorted based on (rank, sec, row?, seat?) and stores the picks;
+* is an indexed table based on (scraping_id) and (rank, sec, row?, seat?) and stores the picks;
 * should store the tickets that are overwritten when new scraping result is added to `best_available_seats` collection;
 * stores history best seats that can be better/worse than the seats in `best_available_seats` collection;
 * should store better seats in the event of increasing ticket price;
