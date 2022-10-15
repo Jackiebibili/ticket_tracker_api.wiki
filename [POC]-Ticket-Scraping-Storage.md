@@ -19,7 +19,7 @@ We assume the following to be true in this POC:
 > | picks | ...
 
 `picks`
-* is an array sorted in descending order based on the `rank` value;
+* is an array already sorted in descending order based on the `rank` value in (0, 1);
 * should not exceed maximum fetch size (i.e. 100);
 * should always reflect the latest scraping result.
 
@@ -29,7 +29,7 @@ The collection contains seats that were available in the past. There is no guara
 > | picks | ...
 
 `picks`
-* is a dictionary with key = (sec, row, seat) and value = pick;
+* is an array sorted based on (rank, sec, row?, seat?) and stores the picks;
 * should store the tickets that are overwritten when new scraping result is added to `best_available_seats` collection;
 * stores history best seats that can be better/worse than the seats in `best_available_seats` collection;
 * should store better seats in the event of increasing ticket price;
