@@ -13,7 +13,7 @@ We assume the following to be true in this POC:
 
 ## Design Involving NoSQL Database
 ### `ticket_scraping` collection
-> | scraping_id | best_available_seats | best_history_seats | last_modified ...\
+> | scraping_id | best_available_seats | best_history_seats | last_modified ...
 
 ### `best_available_seats` collection
 > | picks | ...
