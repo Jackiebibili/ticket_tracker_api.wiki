@@ -15,37 +15,39 @@
 - Use `B-A` to invoke a handler to analyze them against the `best_history_seats` asynchronously.
 
 ### Async task
-- Query the database and get the sorted list of `best_history_seats`.
-- Use binary search to find the seat and get the percentile of the seat based on the rank.
+- Query the collection `best_history_seats` with some filter.
+- Find the percentile of the seat based on some criteria (e.g. rank or price).
 - If found the exact same seat based on (sec, row?, seat?), get the history price(s) of the seat.
 - Alert the user based on alert conditions
 
 ## Alert Actions and Conditions
 
-### Rank Increases - Exact Same Price
-TBD
 ### Rank Increases - Similar Prices
-TBD
-
-### Price Decreases - Similar Tickets Available with the Same Rank
 Precondition:
-- Similar tickets (roughly the same rank) have been found and the new ticket price is lower than those of the closest history rank match.
+- In comparison to the new seat, tickets in `best_history_seats` that shared a similar price (>= new ticket price) _and_ have a lower rank have been found.
+
+Main Success Scenario:
+- Alert user of a `rank increase` with new and old prices and the percentile.
+
+### Rank Decreases - Similar Prices
+Precondition:
+- In comparison to the new seat, tickets in `best_history_seats` that shared a similar price (<= new ticket price) _and_ have a higher rank have been found.
+
+Main Success Scenario:
+- Alert user of a `rank drop` with new and old prices and the percentile.
+
+### Price Decreases - Similar Ranks
+Precondition:
+- In comparison to the new seat, tickets in `best_history_seats` that shared a similar rank (<= new ticket  rank) _and_ have a higher price have been found.
 - i.e. Found a lower price of seats than those of the same viewing experience (rank).
 
 Main Success Scenario:
-- Alert user of a `price drop` with alternative seat (new) price, old prices in the neighborhood of the spot located from the binary search, and the percentile.
+- Alert user of a `price drop` with alternative seat (new) price, old prices in the neighborhood of the spot located from querying, and the percentile.
 
-### Price Increases - Exact Same Ticket
+### Price Increases - Similar Ranks
 Precondition:
-- The exact same ticket has been **found** in `best_history_seats` and the price is **higher** than the most recent history price.
+- In comparison to the new seat, tickets in `best_history_seats` that shared a similar rank (>= new ticket  rank) _and_ have a lower price have been found.
+- i.e. Found a higher price of seats than those of the same viewing experience (rank).
 
 Main Success Scenario:
-- Alert user of a `price increase` with the old and new price and the percentile.
-
-### Price Decreases - Exact Same Ticket
-Precondition:
-- The exact same ticket has been **found** in `best_history_seats` and the price is **lower** than the most recent history price.
-
-Main Success Scenario:
-- Alert user of a `price drop` with the old and new price and the percentile.
-
+- Alert user of a `price increase` with alternative seat (new) price, old prices in the neighborhood of the spot located from querying, and the percentile.
