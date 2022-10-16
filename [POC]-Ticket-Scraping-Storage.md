@@ -13,21 +13,24 @@ We assume the following to be true in this POC:
 
 ## Design Involving NoSQL Database
 ### `events` (scraping requests) collection
-> | _id | name | price_range | ticket_num | tm_event_id | last_modified | markPaused ...
+> | **_id** | name | price_range | ticket_num | tm_event_id | last_modified | markPaused ...
+
+`markPause` (true) indicates that client has requested to pause ticket scraping. Otherwise, (empty or false) indicates ticket scraping in progress.
 
 ### `best_available_seats` collection
-> | scraping_id | sec | row | seat | pick | ...
+> | **scraping_id** | sec | row | seat | pick | ...
 
-`picks`
-* is an array already sorted in descending order based on the `rank` value in (0, 1);
+All picks referenced by the same `scraping_id`
+* are an array already sorted in descending order based on the `rank` value in (0, 1);
 * should not exceed maximum fetch size (i.e. 100);
 * should always reflect the latest scraping result.
 
 ### `best_history_seats` collection
 The collection contains seats that were available in the past. There is no guarantee that the seats are available in the present.
 
-> | scraping_id | rank | sec | row | seat | pick | ...
+> | **scraping_id** | **rank | sec | row | seat** | pick | ...
 
+The collection 
 * is an indexed table based on (scraping_id) and (rank, sec, row?, seat?) and stores the picks;
 * should store the tickets that are overwritten when new scraping result is added to `best_available_seats` collection;
 * stores history best seats that can be better/worse than the seats in `best_available_seats` collection;
