@@ -20,8 +20,9 @@ We assume the following to be true in this POC:
 ### `best_available_seats` collection
 > | **scraping_id** | sec | row | seat | pick | ...
 
-All picks referenced by the same `scraping_id`
-* are an array already sorted in descending order based on the `rank` value in (0, 1);
+`rank` of each seat is a float in (0, 1) representing the viewing experience (worst, best).
+
+All picks referenced by the same `scraping_id` obtained from the query
 * should not exceed maximum fetch size (i.e. 100);
 * should always reflect the latest scraping result.
 
