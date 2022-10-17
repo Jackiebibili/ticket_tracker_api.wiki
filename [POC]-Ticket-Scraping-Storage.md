@@ -32,7 +32,8 @@ The collection contains seats that were available in the past. There is no guara
 
 > | **_id** | **scraping_id | quality (rank) | price** | section | row | area | seat_columns | offer | ...
 
-db.getCollection('best-history-seats').createIndex({"scraping_id": 1, "price": 1, "quality": -1 })
+db.getCollection('best-history-seats').createIndex({"scraping_id": 1, "price": 1, "quality": -1 })\
+db.getCollection('best-history-seats').createIndex({"scraping_id": 1, "section": 1, "row": 1, "seat_columns": 1, "last_modified": 1})
 
 The collection 
 * is an indexed table based on (scraping_id) and (rank, sec, row?, seat?) and stores the picks;
