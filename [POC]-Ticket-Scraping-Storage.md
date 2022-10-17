@@ -18,18 +18,21 @@ We assume the following to be true in this POC:
 `markPause` (true) indicates that client has requested to pause ticket scraping. Otherwise, (empty or false) indicates ticket scraping in progress.
 
 ### `best_available_seats` collection
-> | **scraping_id** | sec | row | seat | pick | ...
+> | **_id** | **scraping_id** | quality (rank) | price | section | row | area | seat_columns | offer | ...
 
+db.getCollection('best-available-seats').createIndex({"scraping_id": 1})\
 `rank` of each seat is a float in (0, 1) representing the viewing experience (worst, best).
 
-All picks referenced by the same `scraping_id` obtained from the query
+All seats referenced by the same `scraping_id` obtained from the query
 * should not exceed maximum fetch size (i.e. 100);
 * should always reflect the latest scraping result.
 
 ### `best_history_seats` collection
 The collection contains seats that were available in the past. There is no guarantee that the seats are available in the present.
 
-> | **scraping_id** | **rank | sec | row | seat** | pick | ...
+> | **_id** | **scraping_id | quality (rank) | price** | section | row | area | seat_columns | offer | ...
+
+db.getCollection('best-history-seats').createIndex({"scraping_id": 1, "price": 1, "quality": -1 })
 
 The collection 
 * is an indexed table based on (scraping_id) and (rank, sec, row?, seat?) and stores the picks;
