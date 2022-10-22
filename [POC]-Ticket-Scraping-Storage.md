@@ -13,9 +13,10 @@ We assume the following to be true in this POC:
 
 ## Design Involving NoSQL Database
 ### `events` (scraping requests) collection
-> | **_id** | name | price_range | ticket_num | tm_event_id | last_modified | markPaused ...
+> | **_id** | name | target_price | tolerance | ticket_num | tm_event_id | last_modified | markPaused ...
 
-`markPause` (true) indicates that client has requested to pause ticket scraping. Otherwise, (empty or false) indicates ticket scraping in progress.
+- price range = [`target_price` - `tolerance`, `target_price` + `tolerance`].
+- `markPause` (true) indicates that client has requested to pause ticket scraping. Otherwise, (empty or false) indicates ticket scraping in progress.
 
 ### `best_available_seats` collection
 > | **_id** | **scraping_id** | quality (rank) | price | section | row | area | seat_columns | offer | ...
